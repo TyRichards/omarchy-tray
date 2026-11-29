@@ -62,6 +62,25 @@ BarWidget {
   readonly property int drawerCount: drawerItems.length
   readonly property int trayItemExtent: Style.bar.iconSlot
 
+  // Omarchy's bar wraps every widget in a slot-wide drag MouseArea. Declaring
+  // sectionHost makes the bar yield presses that land inside the open drawer
+  // to this widget, so dragging one captured tile moves that tile instead of
+  // dragging the whole tray. The clipped drawer area is exactly the part the
+  // user can see and grab.
+  property Item sectionHost: null
+  readonly property var sectionShown: {
+    var area = root.sectionHost
+    if (!area || !area.visible || area.width <= 0 || area.height <= 0) return null
+    var p
+    try {
+      p = area.mapToItem(root, 0, 0)
+    } catch (e) {
+      return null
+    }
+    return { x: p.x, y: p.y, width: area.width, height: area.height }
+  }
+  readonly property string sectionEdge: root.fixedEdge === "start" ? "start" : "end"
+
   // Bar widgets captured into the drawer. Stored on this widget's own
   // shell.json entry so they survive restarts and sync across monitors.
   readonly property var hostedWrappers: TrayModel.normalizeWrappers(settings.widgets)
@@ -1037,6 +1056,9 @@ BarWidget {
           height: root.barSize
           clip: true
 
+          Component.onCompleted: root.sectionHost = trayClip
+          Component.onDestruction: if (root && root.sectionHost === trayClip) root.sectionHost = null
+
           Row {
             id: drawerRow
             // Right-anchored inside the clip: the drawer's inner edge stays
@@ -1107,6 +1129,9 @@ BarWidget {
           width: root.barSize
           height: verticalTrayRoot.revealExtent
           clip: true
+
+          Component.onCompleted: root.sectionHost = trayClip
+          Component.onDestruction: if (root && root.sectionHost === trayClip) root.sectionHost = null
 
           Column {
             id: drawerColumn
