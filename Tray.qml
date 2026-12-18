@@ -5,6 +5,7 @@ import QtQuick.Controls
 import QtQuick.Effects
 import Quickshell.Services.SystemTray
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "TrayModel.js" as TrayModel
 
@@ -46,7 +47,7 @@ BarWidget {
   property bool trayMenuOpen: false
   property var activeTrayItem: null
   property var activeTrayAnchor: null
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property var hiddenIds: TrayModel.asList(settings.hidden).map(String)
   // Master switch for status-notifier icons: off removes them all from the
@@ -121,7 +122,7 @@ BarWidget {
     parent: root.QsWindow && root.QsWindow.window ? root.QsWindow.window.contentItem : root
     z: 80
     visible: root.drawerOut && root.vertical && parent !== root && width > 0.5 && height > 0.5
-    color: root.barTransparent ? "black" : (root.bar ? root.bar.background : Color.background)
+    color: root.barTransparent ? "black" : (root.bar ? root.bar.background : Commons.Color.background)
     opacity: (root.barTransparent ? 0.5 : 0.8) * root.revealProgress
 
     MouseArea {
@@ -341,7 +342,7 @@ BarWidget {
     parent: root.QsWindow && root.QsWindow.window ? root.QsWindow.window.contentItem : root
     visible: false
     z: 300
-    color: Color.accent
+    color: Commons.Color.accent
     radius: Math.min(width, height) / 2
   }
 
@@ -960,7 +961,7 @@ BarWidget {
   Rectangle {
     anchors.fill: parent
     visible: root.drawerOut && (root.vertical || !root.barTransparent)
-    color: root.barTransparent ? "black" : (root.bar ? root.bar.background : Color.background)
+    color: root.barTransparent ? "black" : (root.bar ? root.bar.background : Commons.Color.background)
     opacity: (root.barTransparent ? 0.5 : 1.0) * root.revealProgress
   }
 
@@ -974,8 +975,8 @@ BarWidget {
   Rectangle {
     anchors.fill: parent
     visible: root.dragOver
-    color: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.14)
-    border.color: Color.accent
+    color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.14)
+    border.color: Commons.Color.accent
     border.width: 1
     radius: Math.min(Style.cornerRadius, height / 2)
     z: 40
@@ -1462,7 +1463,7 @@ BarWidget {
             anchors.rightMargin: Style.space(10)
             anchors.verticalCenter: parent.verticalCenter
             height: 1
-            color: Color.popups.border
+            color: Commons.Color.popups.border
             opacity: 0.45
           }
         }
@@ -1516,7 +1517,7 @@ BarWidget {
                 anchors.rightMargin: Style.space(10)
                 anchors.verticalCenter: parent.verticalCenter
                 height: 1
-                color: Color.popups.border
+                color: Commons.Color.popups.border
                 opacity: 0.45
               }
 
